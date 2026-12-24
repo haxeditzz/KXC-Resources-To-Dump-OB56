@@ -1,0 +1,172 @@
+//////--SET UP---////////
+1.Fist Install Blustack 5 (Old Version [Easy To Root])
+
+2.Root The Bluestack.
+
+3. Install All Apks that i Gived
+
+
+////////////////////////////////////////////////////
+--------Start Dumping---------------------
+////////////////////////////////////////////////////
+
+1. Open Game Guardian
+Install Mode --> Default
+Press Start  (Then You See one GameGuardin Floting Logo)
+
+2.Open Free Fire
+3.Click on Floting logo.
+Select Process - FREE FIRE
+then Click on Play logo -  ▶
+
+4. Select Execut Script (That 2 .lua files I gived in Folder = Searcher and Dumper.lua )
+You see 3 Files 
+
+File 1.LibDumper(V-2)
+File 2.Metadata Searcher V3.lua
+File 3.Value .txt
+
+5. Import In Blustack Media Maneger 
+File 1.LibDumper(V-2)
+File 2.Metadata Searcher V3.lua
+
+(This Files come in The DCIM > SharedFolder )
+
+6. So in game guardin logo Click on Play logo -  ▶
+Then Click on 3 dots - [...]
+Go To IN DCIM > SharedFolder
+
+Select first --> File 2.Metadata Searcher V3.lua
+Click ON Execute (Then Wait Some Times)
+
+7. Then you see like this - Script Ended:
+			    Succuess 
+			    Taken Time: 00000000 Seconds  <-/Your Time Can Come Diffrent/
+
+
+
+8. click On > OK
+Then You see One Line In Search Tab [🔎]  
+Long Press on the Line -Then> Copy The Address  //Example - A2EB1000  
+
+And Save To Notepad 
+
+9. Then Single Click  on The Line again
+Peast in Value - AF 1B B1 FA r
+Click OK 
+
+10. Then Go to 3 dot 3 line tab - [.-]   
+                                  [.-]   (4th Tab On The Top)
+                                  [.-]
+                                  
+
+Clck on 8th Option Look like Folder and arrow down 📁⬇ 📩
+
+Fill this -  
+only within the memory range- 
+From : A2EB1000  (Peast The addres That we Saved in Step 8)
+To   : A2EB1000  (First Peast The Same Address but then click on Arrow Down 🔽 on the last )
+Then CLICK ON BIG TEXT like this - com.dts.freefire   Metadata ....
+Then Select OutPut Path (Where to save this )
+Then Click -> OK
+
+After Completing this 👆 Go To This 👇
+
+
+11.   Click on 4th Tab (SearchTab [🔎])
+Click on Play logo [▶]
+Go To IN DCIM > SharedFolder
+Now Select -->File 1.LibDumper(V-2)
+
+Click ON Execute (Then Select Option 1 [Dump Libil2cpp.so💙])
+Then select - 5th option (libil2cpp.so)
+Then Choose The Output files (Where To save)
+*Methos SiledBar to method 2 
+
+Click OK 
+
+//////////////////////////////////
+Export Output Files
+//////////////////////////////////
+12.  Close Every tabs 
+Go to Your Media Maneger in Bluestack
+Go To Your Output folder Where you saved the files
+
+Slect All and Export to Windows 
+File 1 -> (start address- b7c80000, end address- c202dfff)libil2cpp
+File 2 -> Ek aur file .BIN naam se (rename to+> global-metadata.dat)
+
+13. Rename File 2 To com.dts.freefireth-maps.txt  == global-metadata.dat
+
+Then Go to Project Folder 
+Extarct Krishu X Dumper 
+Go to Krishu X Dumper > il2CppDumper > bin >  Open il2CppDumper GUI.exe
+
+fill it -
+Executable = File 1 -> (start address- b7c80000, end address- c202dfff)libil2cpp
+metadata = global-metadata.dat
+output =  (Where To Save dump.cs)
+
+Then Click on Start Dump (Wait some time)
+
+Then Come small Popup - ENTER ANTAR MANTAR CODE- 
+( Fill The  File 1 -> (start address- b7c80000, end address- c202dfff)libil2cpp)
+( Start Address - >                    👆👆👆👆
+
+ENTER ANTAR MANTAR CODE - b7c80000
+Click Ok (Wait Few Minuts it will take some time)
+Then You Got dump.cs
+
+//////////////////////////////////////////////
+Get Bones.cs and Offsets.cs  From dump.cs
+/////////////////////////////////////////////
+
+14. Go To Project Folder 
+Extract Krishu Offsets Dumper
+
+click on path on top 
+Type - cmd
+press Enter 
+
+type - python main.py 
+(*Make Sure - Your Python Must be Downloaded)
+
+Then Fill in UI-
+
+Mode Selection = Encrypted Mode (Obfuscated)
+Input files = dump.cs (Your dump.cs)
+Output folder = (Where you want bones.cs And Offsets.cs)
+
+Then Click on - Extract & Save (Wait Some times it will take some times)
+
+Then You Got bones.cs and offsets.cs  
+
+//////////////////////////////////////////////////////////////
+Get Intibase From File 1 -> (start address- b7c80000, end address- c202dfff)libil2cpp) 
+//////////////////////////////////////////////////////////////
+Extract IDA PRO 
+OPEN File 1 -> (start address- b7c80000, end address- c202dfff)libil2cpp)  To IDA PRO 32
+Wait for Load this file  It will Take an Hour. (Depend on your PC)
+
+Go to dump.cs  
+Find > GetLocalPlayerUserID
+You See Like this--       Copy this value 👇👇👇
+                 		// RVA:0x5F52D80  Offset: 0x5F52D80 VA: 0xBDBD2D80
+                 		public static ulong GetLocalPlayerUserID() { }
+
+Add sub_  in your value =>  sub_0x5F52D80
+
+Go To IDA Pro > Search Address  > Peast this sub_0x5F52D80  and Press ENTER
+You see some value  Just Press F5
+Then Try To Find INTIBASE  in Like this > off_9EC1C48 
+			                       👆👆👆  This is your Intibase
+
+Your Intibase is > 0x9EC1C48 
+
+
+
+
+{NOW YOU HAVE UPDATED CURRNT BONES AND OFFSETS New intibase   So Use Deepseek And Make Your PANEL Updated For Every OBB Update !!!!!}
+
+Devloper </> Krishu X Cheats
+

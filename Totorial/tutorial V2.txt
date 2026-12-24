@@ -1,0 +1,310 @@
+KRISHU X DUMPER Easy-to-Follow Tutorial =======================
+
+Purpose
+
+This guide organizes the original notes into clearer steps. It describes
+a workflow for extracting and inspecting Free Fire files in an Android
+emulator, then generating dump.cs, Bones.cs, Offsets.cs, and locating an
+IntiBase value.
+
+Important: - Use these tools only for software you own or are authorized
+to analyze. - Modifying a game or using cheats may violate the game’s
+terms and can lead to an account ban. - The exact filenames, menu
+labels, addresses, and results may differ by emulator version, game
+update, or tool version. - Do not assume the example addresses in this
+guide will work for your version. - Keep a backup of your project files
+before making changes.
+
+PART 1 — SETUP
+
+Before starting, make sure you have the project files and tools
+mentioned in your original package.
+
+1.  Install BlueStacks 5. The original notes specify an older version.
+    Version compatibility may vary.
+
+2.  Configure/root BlueStacks only if you are authorized to do so and
+    understand the security implications. Root access gives apps greater
+    control over the emulator.
+
+3.  Install the APK files supplied with your project.
+
+4.  Locate these files in the project package:
+
+    -   LibDumper (V-2)
+    -   Metadata Searcher V3.lua
+    -   Searcher/Dumper Lua scripts, if supplied
+    -   Value.txt, if supplied Keep the original files unchanged and
+        work from copies when possible.
+
+PART 2 — OPEN THE GAME AND PREPARE GAME GUARDIAN
+
+1.  Open Game Guardian.
+
+2.  Set Install Mode to: Default
+
+3.  Press Start. A floating Game Guardian icon should appear.
+
+4.  Open Free Fire in the emulator.
+
+5.  Tap the floating Game Guardian icon.
+
+6.  Select the process named FREE FIRE, then tap the Play (▶) button.
+
+7.  Open the script execution menu and locate the supplied Lua scripts.
+    The original notes mention these output items:
+
+    -   LibDumper (V-2)
+    -   Metadata Searcher V3.lua
+    -   Value.txt
+
+    If the names or menu options differ, check that you have the correct
+    files and a compatible tool version rather than choosing an
+    unrelated file.
+
+PART 3 — COPY THE SUPPLIED FILES INTO THE EMULATOR
+
+1.  Open BlueStacks Media Manager.
+
+2.  Import the following files:
+
+    -   LibDumper (V-2)
+    -   Metadata Searcher V3.lua
+
+3.  The original notes say the files should be available in: DCIM >
+    SharedFolder
+
+4.  Return to Game Guardian. Tap Play (▶), then open the three-dot menu.
+
+5.  Browse to: DCIM > SharedFolder
+
+6.  Select Metadata Searcher V3.lua and choose Execute.
+
+7.  Wait for the script to finish. The original notes expect a message
+    similar to: “Script Ended: Success” The time shown can vary.
+
+8.  Tap OK if the script completes successfully. If it reports an error,
+    stop and check the file, permissions, and tool compatibility.
+
+PART 4 — RECORD THE SEARCH RESULT AND CHOOSE AN OUTPUT LOCATION
+
+1.  Open the Search tab (magnifying-glass icon).
+
+2.  Long-press the result line and copy its address. The original notes
+    show A2EB1000 as an EXAMPLE only. Your address may be different.
+
+3.  Save your own address in Notepad so you can refer to it later.
+
+4.  Tap the result line once and enter the value specified by your
+    project instructions. The original notes show “AF 1B B1 FA r” as an
+    example value. Confirm the expected value with the author of the
+    project; do not assume this example is universal.
+
+5.  Open the tab/menu described in the original notes as the fourth tab
+    at the top.
+
+6.  Choose the option represented by a folder with a downward arrow.
+
+7.  If the tool asks for a memory range, the original notes say to use
+    the address recorded earlier for the From field and the same address
+    for the To field before using the tool’s arrow control. The exact
+    behavior of this control is tool-version dependent. Verify the
+    fields shown on your screen before continuing.
+
+8.  Select the relevant metadata entry shown by the tool (the original
+    notes mention a label resembling “com.dts.freefire … Metadata”).
+
+9.  Choose an output folder where the result should be saved, then
+    confirm.
+
+PART 5 — RUN LIBDUMPER
+
+1.  Return to the Search tab.
+
+2.  Tap Play (▶), then browse to: DCIM > SharedFolder
+
+3.  Select LibDumper (V-2) and choose Execute.
+
+4.  Follow the menu options described in the supplied script:
+
+    -   Select the option for dumping libil2cpp.so.
+    -   Select libil2cpp.so when prompted.
+    -   Choose an output folder.
+    -   The original notes mention changing the method from “SliderBar”
+        to “Method 2.” The exact wording may vary by script version.
+
+5.  Confirm and wait for the script to finish.
+
+If the script presents different options, do not guess. Check the
+documentation supplied with that exact script version.
+
+PART 6 — EXPORT THE OUTPUT FILES TO WINDOWS
+
+1.  Close the open tool tabs if needed.
+
+2.  Open BlueStacks Media Manager.
+
+3.  Browse to the output folder selected in the previous steps.
+
+4.  Select the generated files and export them to Windows.
+
+5.  The original notes describe two expected files:
+
+    -   A file containing the libil2cpp output.
+    -   Another file with a .BIN extension, intended to be the metadata
+        file.
+
+6.  Keep the original exported files as backups.
+
+Important filename note: The original notes give example start/end
+addresses for the libil2cpp file: - Start: b7c80000 - End: c202dfff
+
+These are examples from the original notes, not guaranteed values for
+another build.
+
+PART 7 — GENERATE dump.cs WITH IL2CPPDUMPER
+
+1.  Extract the supplied Krishu X Dumper project folder.
+
+2.  Open this folder: Krishu X Dumper > il2CppDumper > bin
+
+3.  Run: il2CppDumper GUI.exe
+
+4.  In the program, set the input fields:
+
+    -   Executable: select the exported libil2cpp file.
+    -   Metadata: select the metadata file exported from the emulator.
+    -   Output: choose a folder for the generated files.
+
+5.  The original notes refer to renaming the metadata file to
+    global-metadata.dat. Make sure you are renaming the correct metadata
+    file, not the libil2cpp file. Keep an unchanged backup of the
+    original.
+
+6.  Click Start Dump and wait.
+
+7.  The original notes mention a popup asking for an “ANTAR MANTAR CODE”
+    and give b7c80000 as the example start address. This value is
+    build-specific. Use only the correct value for your own authorized
+    test build; do not assume the example will work for a different
+    version.
+
+8.  Wait for the operation to finish. The expected output mentioned in
+    the original notes is: dump.cs
+
+If the dump fails, verify that the executable and metadata files belong
+to the same build and that the tool version supports them.
+
+PART 8 — EXTRACT Bones.cs AND Offsets.cs
+
+1.  Extract the supplied Krishu Offsets Dumper folder.
+
+2.  Open the extracted folder in File Explorer.
+
+3.  Click the address bar, type: cmd Then press Enter to open Command
+    Prompt in that folder.
+
+4.  Run: python main.py
+
+5.  If Windows says Python cannot be found, install Python from its
+    official source and make sure it is available from Command Prompt.
+    Reopen Command Prompt after installation.
+
+6.  In the program interface, set:
+
+    -   Mode Selection: Encrypted Mode (Obfuscated)
+    -   Input files: select your generated dump.cs
+    -   Output folder: choose where the output files should be saved
+
+7.  Click Extract & Save and wait for it to finish.
+
+8.  The original notes say the expected output files are:
+
+    -   Bones.cs
+    -   Offsets.cs
+
+PART 9 — LOCATE THE INTIBASE VALUE IN IDA PRO
+
+This section depends on the exact binary, architecture, and IDA
+configuration. The values in the original notes are examples only.
+
+1.  Extract and open IDA Pro, using a version and architecture
+    appropriate for the file you are authorized to analyze.
+
+2.  Open the exported libil2cpp file and allow IDA to analyze it.
+    Analysis time varies considerably by computer and file size.
+
+3.  Open dump.cs and search for: GetLocalPlayerUserID
+
+4.  The original notes show an example entry containing: RVA: 0x5F52D80
+    Offset: 0x5F52D80 VA: 0xBDBD2D80
+
+    Your output may contain different values. Record the value from your
+    own matching dump.
+
+5.  The original notes then add “sub_” to the address and search for it
+    in IDA. Address formats vary by IDA version and analysis state, so
+    use IDA’s address-navigation/search feature and confirm the address
+    format it expects.
+
+6.  Press F5 only if the decompiler is available and the file has been
+    analyzed sufficiently.
+
+7.  The original notes say to look for a value formatted like:
+    off_9EC1C48
+
+    They identify 0x9EC1C48 as an example IntiBase value. Do not copy it
+    blindly; confirm any value against your own authorized build and
+    analysis.
+
+PART 10 — FINAL CHECKLIST
+
+Before considering the workflow complete, check that:
+
+[ ] BlueStacks and the required tools open correctly. [ ] The supplied
+scripts are in the expected shared folder. [ ] The output files were
+exported successfully. [ ] The executable and metadata files come from
+the same build. [ ] IL2CPPDumper generated dump.cs without an error. [ ]
+The offsets tool generated Bones.cs and Offsets.cs. [ ] Any addresses or
+IntiBase value were verified for the same build. [ ] Original files and
+backups have been kept.
+
+TROUBLESHOOTING
+
+• Script does not execute: Check that the file is in the correct folder,
+that the script is compatible with your tool version, and that the
+emulator has the required permissions.
+
+• “Success” does not appear: Read the complete error message. Do not
+continue using incomplete output.
+
+• IL2CPPDumper fails: Confirm that the executable and metadata files
+belong to the same game build and that the files were exported
+correctly.
+
+• dump.cs is missing: Check the output folder selected in IL2CPPDumper
+and review the program’s final status.
+
+• python main.py fails: Confirm Python is installed and available in
+Command Prompt, and that you opened Command Prompt in the extracted
+project folder.
+
+• Bones.cs or Offsets.cs is missing: Confirm the correct dump.cs was
+selected, the mode is correct for your file, and the program completed
+without errors.
+
+• IDA takes a long time: Large binaries may take a while to analyze.
+Performance depends on the computer and IDA settings.
+
+• Addresses do not match the examples: This can be normal. Addresses and
+offsets can change between builds. The example values in this document
+are not universal.
+
+CLOSING NOTE
+
+This document has been rewritten from the supplied notes for
+readability. Some original steps use unclear labels or build-specific
+example values; those have been marked rather than silently treated as
+universal instructions.
+
+Developer: Krishu X Cheats
